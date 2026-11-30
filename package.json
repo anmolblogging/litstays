@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test:e2e": "playwright test",
-    "test": "node --import tsx --test tests/availability.test.ts tests/enquiry.test.ts",
+    "test": "node --import tsx --test tests/availability.test.ts tests/enquiry.test.ts tests/instagram.test.ts",
     "images:prepare": "node scripts/prepare-images.mjs",
     "branding:prepare": "python3 scripts/prepare-branding.py"
   },

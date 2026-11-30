@@ -8,6 +8,7 @@ import { BookingSection } from '@/components/sections/BookingSection';
 import { StayProvider } from '@/components/availability/StayProvider';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { HomeVideosSection } from '@/components/sections/HomeVideosSection';
+import { InstagramSection } from '@/components/sections/InstagramSection';
 
 export default function Home() {
   return <><Navbar currentPath="/"/><main id="main">
@@ -18,6 +19,7 @@ export default function Home() {
         <VillaCardsSection/>
         <VillaSpacesSection/>
         <HomeVideosSection/>
+        <InstagramSection/>
         <FAQSection/>
         <BookingSection/>
         <Footer/>

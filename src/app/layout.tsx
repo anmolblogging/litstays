@@ -14,6 +14,7 @@ import './gallery-masonry.css';
 import './section-watermarks.css';
 import './hero.css';
 import './date-picker.css';
+import './instagram.css';
 import './faq-split.css';
 import { HeadingSelection } from '@/components/ui/HeadingSelection';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
