@@ -44,8 +44,9 @@ export function validateEnquiry(input: Record<string, unknown>, today: string): 
   const capacity = villaOption(villa)?.capacity ?? 0;
   if (!Number.isInteger(guests) || guests < 1) return { error: 'Please enter a whole number of guests, starting from one.' };
   if (guests > capacity) return { error: `${villaOption(villa)?.name} accommodates up to ${capacity} guests.` };
-  if (!budgets.includes(budget)) return { error: 'Please choose an approximate budget.' };
-  if (!foods.includes(food)) return { error: 'Please choose a food preference.' };
+  // The quick "Plan your stay" popup doesn't ask for budget or food, so both may be blank.
+  if (budget && !budgets.includes(budget)) return { error: 'Please choose an approximate budget.' };
+  if (food && !foods.includes(food)) return { error: 'Please choose a food preference.' };
   return { enquiry: { name, contact, villa, checkIn, checkOut, guests, budget, food, message } };
 }
 
@@ -66,8 +67,8 @@ export function composeEnquiryEmail(enquiry: Enquiry, user: string, to: string):
     ``,
     `Name: ${enquiry.name}`,
     `Contact: ${enquiry.contact}`,
-    `Approximate budget: ${enquiry.budget}`,
-    `Food preference: ${enquiry.food}`,
+    `Approximate budget: ${enquiry.budget || 'Not given'}`,
+    `Food preference: ${enquiry.food || 'Not given'}`,
     ...(enquiry.message ? [``, `About their plans:`, enquiry.message] : []),
     ``,
     `The dates were free in the Lit Stays bookings calendar when this was sent. Add the booking to that calendar once confirmed.`,

@@ -33,7 +33,7 @@ export function VillaDetail({ villa }: { villa: Villa }) {
   const [opening, ...closing] = villa.introduction.split('. ');
 
   return <>
-    <Navbar homePath="/" currentPath={`/villas/${villa.slug}/`} enquiryHref={site.instagramMessage} />
+    <Navbar homePath="/" currentPath={`/villas/${villa.slug}/`} enquiryHref={site.instagramMessage} villa={villa.slug} />
     <main id="main" className={styles.page}>
       <div id="nav-sentinel" className={styles.navSentinel} aria-hidden="true" />
       <section className={`${styles.hero} ${montserrat.variable}`} id="home" aria-labelledby="villa-heading" style={photoStyle}>

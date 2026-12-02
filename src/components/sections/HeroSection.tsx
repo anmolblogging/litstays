@@ -8,6 +8,8 @@ import { useStay } from '../availability/StayProvider';
 import { isVillaSlug } from '@/lib/availability-rules';
 import { villaOption, villaOptions } from '@/lib/villa-options';
 import { DatePickerField } from '../availability/DatePickerField';
+import { openPlanStay } from '@/lib/plan-stay';
+import { Arrow } from '../ui/Icons';
 import { VillaHeroSlideshow as HeroSlideshow, type HeroSlide } from '../villas/VillaHeroSlideshow';
 
 const slides: HeroSlide[] = [
@@ -66,6 +68,7 @@ export function HeroSection() {
             <DatePickerField villa={villa} mode="checkOut" checkIn={dates.checkIn} checkOut={dates.checkOut} name="heroCheckOut" placeholder="Check Out" label="Check-out date"
               onSelect={date => setDates(current => ({ ...current, checkOut: date }))}/>
           </div>
+          <button type="button" className="hero-plan" onClick={() => openPlanStay({ villa, checkIn: dates.checkIn, checkOut: dates.checkOut, guests })}>Plan your stay <Arrow diagonal/></button>
         </div>
       </m.div></LazyMotion>
       <span className="hero-vertical" aria-hidden="true">THE ART OF DOING A LITTLE LESS</span>

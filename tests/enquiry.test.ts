@@ -57,6 +57,10 @@ test('invalid enquiries explain what to fix', () => {
   }
   const archway = validateEnquiry({ ...valid, villa: 'villa-archway', guests: '20' }, '2026-11-26');
   assert.ok('enquiry' in archway);
+  // The "Plan your stay" popup sends no budget or food.
+  const quick = validateEnquiry({ ...valid, budget: '', food: '' }, '2026-11-26');
+  assert.ok('enquiry' in quick);
+  assert.match(composeEnquiryEmail(quick.enquiry, 'o@example.com', 'o@example.com').text, /Approximate budget: Not given\nFood preference: Not given/);
 });
 
 test('line breaks cannot be smuggled into email headers', () => {

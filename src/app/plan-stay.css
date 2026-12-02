@@ -1,0 +1,30 @@
+/* "Plan your stay" popup. */
+.plan-dialog { width: min(640px, calc(100% - 32px)); max-height: 92svh; padding: clamp(28px, 4vw, 44px); border: 0; border-radius: 8px; background: var(--ivory); color: var(--ink); overflow: auto; }
+.plan-dialog::backdrop { background: rgba(var(--forest-rgb), .8); backdrop-filter: blur(6px); }
+.plan-dialog h2 { margin: 0; font-size: clamp(38px, 5vw, 54px); line-height: 1.05; }
+.plan-intro, .plan-done p { max-width: none; margin: 12px 0 24px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.plan-form label, .plan-field { display: block; min-width: 0; margin-bottom: 18px; font-size: 13px; font-weight: 500; letter-spacing: .025em; color: var(--ink); }
+.plan-field > span { display: block; }
+.plan-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.plan-form :is(input, select, textarea) {
+  display: block; width: 100%; min-width: 0; margin-top: 6px; padding: 11px 14px; min-height: 46px;
+  border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink);
+  font: inherit; font-size: 15px; font-weight: 400; letter-spacing: 0;
+}
+.plan-form textarea { min-height: 70px; resize: vertical; }
+.plan-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.plan-form .date-field-icon { color: var(--ink); bottom: 23px; }
+.plan-form .optional { color: var(--muted); }
+.plan-form .form-error { color: #a3473a; }
+.plan-submit { width: 100%; justify-content: center; gap: 16px; }
+.plan-done textarea { display: block; width: 100%; margin: 0 0 20px; padding: 14px; border: 1px solid var(--rule); background: #fff; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.6; }
+.plan-done .button { gap: 16px; }
+@media (max-width: 560px) { .plan-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* "Plan your stay" button at the end of the hero booking bar. */
+.hero-booking .hero-plan { align-self: end; display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 52px; padding: 0 18px; border: 1px solid var(--ivory); border-radius: 7px; background: var(--ink); color: var(--ivory); font: inherit; font-size: clamp(15px, 1.05vw, 17px); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .25s; }
+.hero-booking .hero-plan:hover { background: #4a2f22; }
+.hero-booking .hero-plan:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; }
+@media (max-width: 900px) { .hero-booking .hero-plan { height: 48px; } }
+@media (max-width: 700px) { .hero-booking .hero-plan { grid-column: 1 / -1; } }
+@media (min-width: 701px) { .hero-booking { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; max-width: 1180px; } }

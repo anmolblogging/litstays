@@ -15,9 +15,11 @@ import './section-watermarks.css';
 import './hero.css';
 import './date-picker.css';
 import './instagram.css';
+import './plan-stay.css';
 import './faq-split.css';
 import { HeadingSelection } from '@/components/ui/HeadingSelection';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
+import { PlanStayDialog } from '@/components/plan/PlanStayDialog';
 import './footer-enquiry.css';
 import './type-scale.css';
 import './mobile-refinements.css';
@@ -51,5 +53,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#2C3B28', colorScheme: 'light' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${serif.variable} ${sans.variable} ${roboto.variable}`}><body><HeadingSelection/><a href="#main" className="skip-link">Skip to content</a>{children}<WhatsAppButton/></body></html>;
+  return <html lang="en" className={`${serif.variable} ${sans.variable} ${roboto.variable}`}><body><HeadingSelection/><a href="#main" className="skip-link">Skip to content</a>{children}<PlanStayDialog/><WhatsAppButton/></body></html>;
 }
