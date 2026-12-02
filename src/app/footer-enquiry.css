@@ -41,3 +41,5 @@
 /* Enquiry intro image under "Tell us what you have in mind." */
 .booking-intro-image { display: block; width: 100%; max-width: 440px; height: auto; margin-top: 32px; }
 @media (max-width: 800px) { .booking-intro-image { max-width: 380px; margin-top: 26px; } }
+.footer-phone { display: inline-block; margin-top: 4px; color: var(--ivory); text-decoration: none; letter-spacing: .02em; }
+.footer-phone:hover, .footer-phone:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
