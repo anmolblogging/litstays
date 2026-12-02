@@ -18,8 +18,6 @@
 .insta-tile:hover .insta-caption, .insta-tile:focus-visible .insta-caption { opacity: 1; }
 .insta-kind { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; color: var(--ivory); filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
 .insta-kind svg { width: 100%; height: 100%; fill: currentColor; }
-.insta-placeholder { animation: insta-pulse 1.4s ease-in-out infinite alternate; }
-@keyframes insta-pulse { from { opacity: .55; } to { opacity: 1; } }
 .insta-actions { display: flex; justify-content: center; margin-top: clamp(28px, 3vw, 40px); }
 @media (max-width: 900px) { .insta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
@@ -27,4 +25,4 @@
   .insta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .insta-caption { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .insta-tile img, .insta-placeholder { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .insta-tile img { transition: none; } }

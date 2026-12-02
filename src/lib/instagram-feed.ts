@@ -1,6 +1,7 @@
-// Reads an Instagram feed in Behold's JSON format (https://behold.so).
-// The feed URL is public by design: it only lists posts that are already public on Instagram.
-export const instagramFeedUrl = process.env.NEXT_PUBLIC_INSTAGRAM_FEED_URL?.trim() || '';
+// Reads the Instagram feed: by default the site's own /api/instagram endpoint (Meta Graph API),
+// or a Behold.so JSON feed if NEXT_PUBLIC_INSTAGRAM_FEED_URL is set. Both use the same shape.
+const apiOrigin = (process.env.NEXT_PUBLIC_AVAILABILITY_API_URL || '').replace(/\/$/, '');
+export const instagramFeedUrl = process.env.NEXT_PUBLIC_INSTAGRAM_FEED_URL?.trim() || `${apiOrigin}/api/instagram/`;
 
 export type InstagramPost = { id: string; href: string; image: string; caption: string; kind: 'image' | 'video' | 'album' };
 

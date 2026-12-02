@@ -37,3 +37,54 @@ test('anything that is not a feed gives no posts', () => {
   for (const value of [null, {}, { posts: 'x' }, 'text', 42]) assert.deepEqual(parseInstagramFeed(value), []);
   assert.equal(parseInstagramFeed([post(1)]).length, 1);
 });
+
+import { instagramResponse, resetInstagramCache } from '../server/instagram';
+
+const graph = { data: [
+  { id: '1', media_type: 'IMAGE', media_url: 'https://scontent.cdninstagram.com/a.jpg', permalink: 'https://www.instagram.com/p/AAA/', caption: 'Pool day' },
+  { id: '2', media_type: 'VIDEO', media_url: 'https://scontent.cdninstagram.com/v.mp4', thumbnail_url: 'https://scontent.cdninstagram.com/t.jpg', permalink: 'https://www.instagram.com/reel/BBB/' },
+  { id: '3', media_type: 'CAROUSEL_ALBUM', media_url: 'https://scontent.cdninstagram.com/c.jpg', permalink: 'https://www.instagram.com/p/CCC/', caption: 'Album' },
+] };
+const env = { INSTAGRAM_ACCESS_TOKEN: 'SECRET-PAGE-TOKEN', INSTAGRAM_USER_ID: '17841427137659041' };
+
+test('the endpoint reads the Graph API with the server token and returns only public post data', async () => {
+  resetInstagramCache();
+  const urls: string[] = [];
+  const response = await instagramResponse({ env, fetchJson: async url => { urls.push(url); return graph; } });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('cache-control') || '', /s-maxage=3600/);
+  const body = await response.text();
+  assert.equal(body.includes('SECRET-PAGE-TOKEN'), false);
+  assert.match(urls[0], /^https:\/\/graph\.facebook\.com\/v\d+\.\d+\/17841427137659041\/media\?/);
+  const posts = parseInstagramFeed(JSON.parse(body));
+  assert.deepEqual(posts.map(p => [p.kind, p.image, p.href]), [
+    ['image', 'https://scontent.cdninstagram.com/a.jpg', 'https://www.instagram.com/p/AAA/'],
+    ['video', 'https://scontent.cdninstagram.com/t.jpg', 'https://www.instagram.com/reel/BBB/'],
+    ['album', 'https://scontent.cdninstagram.com/c.jpg', 'https://www.instagram.com/p/CCC/'],
+  ]);
+});
+
+test('Instagram is asked at most once an hour, and a failure keeps the last good copy', async () => {
+  resetInstagramCache();
+  let now = 0; let calls = 0; let fail = false;
+  const deps = { env, now: () => now, fetchJson: async () => { calls++; if (fail) throw new Error('token SECRET-PAGE-TOKEN expired'); return graph; } };
+  await instagramResponse(deps); await instagramResponse(deps);
+  assert.equal(calls, 1);
+  now += 61 * 60 * 1000; fail = true;
+  const stale = await instagramResponse(deps);
+  assert.equal(stale.status, 200);
+  assert.equal(parseInstagramFeed(await stale.json()).length, 3);
+  assert.equal(calls, 2);
+});
+
+test('missing settings or a first failure give an empty feed, so the section stays hidden', async () => {
+  resetInstagramCache();
+  const missing = await instagramResponse({ env: {} });
+  assert.equal(missing.status, 503);
+  assert.deepEqual(await missing.json(), { posts: [] });
+  const badId = await instagramResponse({ env: { ...env, INSTAGRAM_USER_ID: '../me' } });
+  assert.equal(badId.status, 503);
+  const failing = await instagramResponse({ env, fetchJson: async () => { throw new Error('SECRET-PAGE-TOKEN rejected'); } });
+  assert.equal(failing.status, 502);
+  assert.equal((await failing.text()).includes('SECRET'), false);
+});

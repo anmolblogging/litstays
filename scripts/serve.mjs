@@ -4,6 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { gzipSync, brotliCompressSync } from 'node:zlib';
 import { availabilityResponse } from '../server/availability-api.ts';
 import { enquiryResponse } from '../server/enquiry.ts';
+import { instagramResponse } from '../server/instagram.ts';
 
 const root = path.resolve('out');
 const port = Number(process.env.PORT || 3000);
@@ -27,6 +28,14 @@ const server = http.createServer(async (request, response) => {
       return;
     }
     if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405, { Allow: 'GET, HEAD' }); response.end(); return; }
+    if (pathname.replace(/\/$/, '') === '/api/instagram') {
+      const origin = request.headers.origin;
+      const allowed = (process.env.AVAILABILITY_ALLOWED_ORIGIN || '').split(',').map(value => value.trim()).filter(Boolean);
+      const result = await instagramResponse();
+      response.writeHead(result.status, { ...Object.fromEntries(result.headers), ...(origin && allowed.includes(origin) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {}) });
+      response.end(request.method === 'HEAD' ? undefined : await result.text());
+      return;
+    }
     if (pathname === '/api/availability') {
       const origin = request.headers.origin;
       const allowed = (process.env.AVAILABILITY_ALLOWED_ORIGIN || '').split(',').map(value => value.trim()).filter(Boolean);
