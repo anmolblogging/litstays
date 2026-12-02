@@ -20,7 +20,7 @@ test('videos use a thumbnail, never the video file', () => {
   assert.equal(video.kind, 'video');
 });
 
-test('shows at most six posts and skips unsafe or incomplete ones', () => {
+test('shows at most five posts and skips unsafe or incomplete ones', () => {
   const feed = { posts: [
     post(1, { permalink: 'javascript:alert(1)' }),
     post(2, { permalink: 'https://evil.example/p/x' }),
@@ -29,8 +29,8 @@ test('shows at most six posts and skips unsafe or incomplete ones', () => {
     ...Array.from({ length: 8 }, (_, i) => post(10 + i)),
   ] };
   const posts = parseInstagramFeed(feed);
-  assert.equal(posts.length, 6);
-  assert.deepEqual(posts.map(p => p.id), ['p10', 'p11', 'p12', 'p13', 'p14', 'p15']);
+  assert.equal(posts.length, 5);
+  assert.deepEqual(posts.map(p => p.id), ['p10', 'p11', 'p12', 'p13', 'p14']);
 });
 
 test('anything that is not a feed gives no posts', () => {

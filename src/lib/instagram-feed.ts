@@ -17,7 +17,7 @@ const httpsUrl = (value: unknown) => {
   try { const url = new URL(value); return url.protocol === 'https:' ? url.href : ''; } catch { return ''; }
 };
 
-export function parseInstagramFeed(data: unknown, limit = 6): InstagramPost[] {
+export function parseInstagramFeed(data: unknown, limit = 5): InstagramPost[] {
   const raw = Array.isArray(data) ? data : (data as { posts?: unknown })?.posts;
   if (!Array.isArray(raw)) return [];
   const posts: InstagramPost[] = [];
