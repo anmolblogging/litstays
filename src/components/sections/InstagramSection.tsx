@@ -30,7 +30,7 @@ export function InstagramSection() {
   if (!posts || posts.length === 0) return <div ref={sentinel} aria-hidden="true"/>;
   return <section className="insta-section section-padding" aria-labelledby="insta-heading">
     <div className="insta-intro">
-      <p className="insta-eyebrow">On Instagram</p>
+      <a className="insta-logo" href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="The LIT Stays on Instagram"/>
       <h2 id="insta-heading">Moments from <em>the villas.</em></h2>
       <p className="insta-subheading">Sunny afternoons, poolside evenings and everything in between.</p>
     </div>
