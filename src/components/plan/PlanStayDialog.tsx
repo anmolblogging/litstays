@@ -10,7 +10,6 @@ import { DatePickerField, shortDate } from '../availability/DatePickerField';
 import { Arrow } from '../ui/Icons';
 
 type Phase = 'form' | 'sent' | 'fallback';
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phonePattern = /^\+?[\d\s().-]{7,22}$/;
 
 // "Plan your stay" popup: shows the villa, dates and guests already chosen (editable),
@@ -58,7 +57,7 @@ export function PlanStayDialog() {
     if (!Number.isInteger(Number(guests)) || Number(guests) < 1) { setError('Please choose the number of guests.'); return; }
     if (Number(guests) > capacity) { setError(`${villaOption(villa)?.name} accommodates up to ${capacity} guests.`); return; }
     if (!name) { setError('Please tell us your name.'); return; }
-    if (!emailPattern.test(contact) && !phonePattern.test(contact)) { setError('Please enter a valid email address or phone number.'); return; }
+    if (!phonePattern.test(contact)) { setError('Please enter a valid phone number.'); return; }
     const villaName = villaOption(villa)?.name ?? '';
     setSummary(`Hello The LIT Stays, I’d love to enquire about ${villaName}.\n\nName: ${name}\nContact: ${contact}\nCheck-in: ${shortDate(dates.checkIn)}\nCheck-out: ${shortDate(dates.checkOut)}\nGuests: ${guests}${message ? `\n\n${message}` : ''}`);
     setSending(true);
@@ -87,7 +86,7 @@ export function PlanStayDialog() {
       </div>
     </div> : <>
       <h2 id="plan-heading">Plan your <em>stay.</em></h2>
-      <p className="plan-intro">Check your details and tell us how to reach you. We’ll reply with availability and pricing.</p>
+      <p className="plan-intro">Check your details and leave your phone number. We’ll call or message you with availability and pricing.</p>
       <form className="plan-form" onSubmit={submit} noValidate>
         <div className="plan-row">
           <label>Villa<select name="villa" value={villa} onChange={event => {
@@ -104,7 +103,7 @@ export function PlanStayDialog() {
         </div>
         <div className="plan-row">
           <label>Your name<input name="name" autoComplete="name" placeholder="What should we call you?" maxLength={100}/></label>
-          <label>Email or phone<input name="contact" autoComplete="email" placeholder="Where can we reach you?" maxLength={150}/></label>
+          <label>Phone number<input name="contact" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" maxLength={22}/></label>
         </div>
         <label>Anything else? <span className="optional">(optional)</span><textarea name="message" rows={2} maxLength={1500} placeholder="A celebration, food preferences, budget…"/></label>
         <label className="booking-trap" aria-hidden="true">Leave this empty<input name="website" tabIndex={-1} autoComplete="off"/></label>

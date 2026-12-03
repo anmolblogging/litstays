@@ -24,8 +24,10 @@
 
 /* Footer: logo with address, links, two-line copyright. */
 .footer-brand { display: flex; align-items: center; gap: 22px; }
-.footer-address { padding-left: 22px; border-left: 1px solid rgba(var(--ivory-rgb), .25); font-style: normal; font-size: 13px; line-height: 1.6; color: var(--on-dark); }
+.footer-address { padding-left: 22px; border-left: 1px solid rgba(var(--ivory-rgb), .25); font-style: normal; font-size: 13px; line-height: 1.6; color: var(--ivory); }
 .footer-copyright { line-height: 1.6; }
+/* Address, phone and copyright use the same ivory as the footer menu links. */
+.footer .footer-bottom { color: var(--ivory); }
 @media (max-width: 600px) {
   .footer-brand { gap: 14px; }
   .footer-address { padding-left: 14px; font-size: 12px; }

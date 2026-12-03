@@ -32,7 +32,7 @@ export function InstagramSection() {
     <div className="insta-intro">
       <p className="insta-eyebrow">On Instagram</p>
       <h2 id="insta-heading">Moments from <em>the villas.</em></h2>
-      <p className="insta-subheading">Sunny afternoons, poolside evenings and everything in between. Follow along {handle}.</p>
+      <p className="insta-subheading">Sunny afternoons, poolside evenings and everything in between.</p>
     </div>
     <ul className="insta-grid">
       {posts.map(post => <li key={post.id}>

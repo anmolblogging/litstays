@@ -56,7 +56,7 @@ export function BookingSection() {
       message: String(values.message || '').trim(), website: String(values.website || ''),
     };
     if (!enquiry.name) { setError('Please tell us your name.'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.contact) && !/^\+?[\d\s().-]{7,22}$/.test(enquiry.contact)) { setError('Please enter a valid email address or phone number.'); form.current?.querySelector<HTMLInputElement>('[name="contact"]')?.focus(); return; }
+    if (!/^\+?[\d\s().-]{7,22}$/.test(enquiry.contact)) { setError('Please enter a valid phone number.'); form.current?.querySelector<HTMLInputElement>('[name="contact"]')?.focus(); return; }
     if (!isVillaSlug(villa)) { setError('Please choose a villa.'); form.current?.querySelector<HTMLSelectElement>('[name="villa"]')?.focus(); return; }
     if (!checkIn || !checkOut) { setError('Please choose your check-in and check-out dates.'); return; }
     if (checkOut <= checkIn) { setError('Check-out needs to be after your check-in date.'); return; }
@@ -102,7 +102,7 @@ export function BookingSection() {
         <p>Your enquiry for {villaName(sent.villa)}, {formatDate(sent.checkIn)} to {formatDate(sent.checkOut)}, has been sent. We’ll get back to you soon with availability and pricing.</p>
         <button type="button" className="text-link" onClick={() => setSent(null)}>Send another enquiry <Arrow diagonal/></button>
       </div> : <form ref={form} onSubmit={prepare} className="booking-form" noValidate>
-        <div className="form-row"><label>Your name<input name="name" autoComplete="name" placeholder="What should we call you?" maxLength={100} required/></label><label>Email or phone<input name="contact" autoComplete="email" placeholder="Let’s keep in touch" maxLength={150} required/></label></div>
+        <div className="form-row"><label>Your name<input name="name" autoComplete="name" placeholder="What should we call you?" maxLength={100} required/></label><label>Phone number<input name="contact" type="tel" inputMode="tel" autoComplete="tel" placeholder="Let’s keep in touch" maxLength={22} required/></label></div>
         <div className="form-row"><label>Villa<select name="villa" value={villa} onChange={event => {
           const next = event.target.value;
           if (!isVillaSlug(next)) return;
