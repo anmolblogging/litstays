@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
     imageSizes: [],
   },
   poweredByHeader: false,
+  // Send the leftover Vercel address to the real domain so only thelitstays.com links get shared.
+  ...(onVercel ? {
+    async redirects() {
+      return [{ source: '/:path*', has: [{ type: 'host' as const, value: 'litstays-red.vercel.app' }], destination: 'https://thelitstays.com/:path*', permanent: true }];
+    },
+  } : {}),
   turbopack: { root: process.cwd() },
 };
 

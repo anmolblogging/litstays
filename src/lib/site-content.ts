@@ -5,7 +5,8 @@ export type Photo = { id: string; src: string; alt: string; caption: string; cat
 
 export const site = {
   name: 'The LIT Stays',
-  url: 'https://the-lit-stays-retreat.keyursatra.chatgpt.site',
+  // The live address. Pages, share previews, the sitemap and robots.txt all use it.
+  url: 'https://thelitstays.com',
   instagram: 'https://www.instagram.com/the_lit_stays/',
   instagramMessage: 'https://ig.me/m/the_lit_stays',
   listing: 'https://www.airbnb.co.uk/rooms/1728587845573584919',
