@@ -2,8 +2,12 @@
 .insta-section { padding-top: clamp(70px, 8vw, 110px); padding-bottom: clamp(40px, 5vw, 70px); background: var(--ivory); color: var(--ink); }
 .insta-intro { max-width: 720px; margin: 0 auto clamp(32px, 4vw, 52px); text-align: center; }
 /* Instagram wordmark, tinted with the site's ink colour (transparent PNG used as a mask). */
-.insta-logo { display: block; width: clamp(120px, 11vw, 160px); aspect-ratio: 804 / 196; margin: 0 auto 18px; background: var(--ink); -webkit-mask: url('/brand/instagram-wordmark.png') center / contain no-repeat; mask: url('/brand/instagram-wordmark.png') center / contain no-repeat; }
-.insta-logo:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+/* Instagram icon + wordmark, side by side, as one link. */
+.insta-brand { display: flex; width: fit-content; align-items: center; gap: clamp(9px, .8vw, 12px); margin: 0 auto 18px; color: var(--ink); }
+.insta-glyph { flex: none; width: clamp(28px, 2.6vw, 38px); height: auto; fill: none; stroke: currentColor; stroke-width: 1.9; }
+.insta-glyph-dot { fill: currentColor; stroke: none; }
+.insta-logo { display: block; width: clamp(120px, 11vw, 160px); aspect-ratio: 804 / 196; background: var(--ink); -webkit-mask: url('/brand/instagram-wordmark.png') center / contain no-repeat; mask: url('/brand/instagram-wordmark.png') center / contain no-repeat; }
+.insta-brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
 .insta-intro h2 { margin: 0; font-size: clamp(38px, 4.2vw, 64px); line-height: 1.05; }
 .insta-subheading { margin: 14px auto 0; max-width: 46ch; color: var(--muted); font-size: 17px; line-height: 1.6; }
 .insta-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); margin: 0; padding: 0; list-style: none; }
