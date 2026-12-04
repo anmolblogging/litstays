@@ -10,7 +10,7 @@ export async function sendEnquiry(payload: EnquiryPayload): Promise<EnquiryResul
   const origin = (process.env.NEXT_PUBLIC_AVAILABILITY_API_URL || '').replace(/\/$/, '');
   try {
     const response = await fetch(`${origin}/api/enquiry/`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), credentials: 'omit', cache: 'no-store',
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), credentials: 'same-origin', cache: 'no-store',
       signal: AbortSignal.timeout(20000),
     });
     const body = await response.json().catch(() => ({})) as { status?: string; message?: string };

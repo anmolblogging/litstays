@@ -16,7 +16,7 @@ export function InstagramSection() {
   useEffect(() => {
     if (!sentinel.current) return;
     const controller = new AbortController();
-    const load = () => fetch(instagramFeedUrl, { signal: controller.signal, credentials: 'omit' })
+    const load = () => fetch(instagramFeedUrl, { signal: controller.signal, credentials: 'same-origin' })
       .then(response => (response.ok ? response.json() : Promise.reject(new Error('Feed unavailable'))))
       .then(data => setPosts(parseInstagramFeed(data)))
       .catch(() => { if (!controller.signal.aborted) setPosts([]); });
